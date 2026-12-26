@@ -90,7 +90,14 @@ em{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-
 @media(min-width:900px){#add{display:none}}
 label{font-size:20px;font-weight:600}input{display:block;width:100%;margin-top:12px;font-size:16px;font-weight:400;border:0;border-radius:18px;background:var(--mist);padding:0 16px}
 nav{position:fixed;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));margin:auto;width:max-content;display:flex;gap:4px;background:var(--card);border-radius:34px;padding:6px;box-shadow:0 12px 32px -6px light-dark(#1b356b55,#000)}
-nav button{display:flex;align-items:center;gap:8px;height:52px;min-width:52px;justify-content:center;border-radius:28px;padding:0 15px;color:var(--soft);font-weight:500;font-size:15px}nav svg{width:22px}nav span{display:none}nav [aria-current=page]{background:var(--fill);color:#fff}nav [aria-current=page] span{display:inline}
+nav{touch-action:none;user-select:none;-webkit-user-select:none}
+nav::before{content:"";position:absolute;left:6px;top:6px;width:124px;height:52px;border-radius:28px;background:var(--fill);box-shadow:0 6px 16px -6px #1f4faea0;transform:translateX(calc(var(--i,0)*58px));transition:transform .42s cubic-bezier(.3,1.35,.5,1)}
+nav button{position:relative;display:flex;align-items:center;justify-content:center;height:52px;width:54px;padding:0;border-radius:28px;color:var(--soft);font-weight:500;font-size:15px;transition:width .36s cubic-bezier(.3,1.1,.4,1),color .25s,background .2s}
+nav svg{width:22px;flex:none;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+nav span{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transform:translateX(-8px);transition:max-width .36s,opacity .25s,transform .36s,margin .36s}
+nav [aria-current=page]{width:124px;color:#fff}nav [aria-current=page] span{max-width:80px;opacity:1;transform:none;margin-left:8px}
+nav button:active svg{transform:scale(.82)}
+@media(hover:hover){nav button:not([aria-current]):hover{color:var(--blue);background:var(--mist)}nav button:not([aria-current]):hover svg{transform:translateY(-2px) scale(1.12)}}
 .bk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.btn{height:48px;border-radius:24px;background:var(--mist);font-weight:500;font-size:15px}.btn.p{background:var(--fill);color:#fff;font-weight:600}.wide{grid-column:1/3}
 textarea{display:block;width:100%;height:88px;margin:12px 0 0;border:0;border-radius:18px;background:var(--mist);color:inherit;font:16px/1.4 var(--mono);padding:12px 16px;resize:none}
 #rs{border-top:1px solid var(--mist);margin-top:18px;padding-top:16px}#rmsg{margin-top:12px}
@@ -277,8 +284,23 @@ $('grid').onclick=e=>{const b=e.target.closest('button');if(!b||!ready)return;co
 $('dep').onclick=()=>{if(!ready||!open.includes(cur))return;change([[cur,ago(back)]]);burst($('dep'))};
 for(const j of[0,1])$('d'+j).onclick=()=>{back=j;$('d0').setAttribute('aria-pressed',!j);$('d1').setAttribute('aria-pressed',!!j)};
 for(const k of B)$('c'+k).onclick=()=>{for(const j of B){$('c'+j).setAttribute('aria-pressed',j===k);$('g'+j).classList.toggle('show',j===k)}$('c'+k).scrollIntoView({inline:'center',block:'nearest',behavior:calm.matches?'instant':'smooth'})};
-for(const k of[0,1,2])$('n'+k).onclick=()=>{for(const j of[0,1,2]){$('v'+j).classList.toggle('show',j===k);j===k?$('n'+j).setAttribute('aria-current','page'):$('n'+j).removeAttribute('aria-current')}scrollTo(0,0)};
-$('add').onclick=()=>$('n0').click();
+let view=0,slid=false;
+const bar=document.querySelector('nav');
+function show(k){
+  if(k===view){scrollTo({top:0,behavior:calm.matches?'instant':'smooth'});return}
+  const dir=k>view?1:-1;view=k;bar.style.setProperty('--i',k);
+  for(const j of[0,1,2]){$('v'+j).classList.toggle('show',j===k);j===k?$('n'+j).setAttribute('aria-current','page'):$('n'+j).removeAttribute('aria-current')}
+  scrollTo(0,0);
+  if(!calm.matches&&$('v'+k).animate)$('v'+k).animate([{opacity:0,transform:`translateX(${dir*36}px)`},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.3,1)'});
+}
+for(const k of[0,1,2])$('n'+k).onclick=()=>{if(slid){slid=false;return}show(k)};
+// slide a finger along the bar to move through the views
+let from=null;
+bar.onpointerdown=e=>{from=e.clientX;slid=false};
+bar.onpointermove=e=>{if(from===null||Math.abs(e.clientX-from)<10&&!slid)return;slid=true;
+  const b=bar.getBoundingClientRect(),k=Math.max(0,Math.min(2,Math.floor((e.clientX-b.left)/b.width*3)));if(k!==view){show(k);try{navigator.vibrate?.(6)}catch(x){}}};
+addEventListener('pointerup',()=>{from=null;setTimeout(()=>slid=false,0)});addEventListener('pointercancel',()=>{from=null;slid=false});
+$('add').onclick=()=>show(0);
 $('start').onchange=e=>{if(okDate(e.target.value)&&e.target.value!==start){saveStart(e.target.value);draw()}};
 open_();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
