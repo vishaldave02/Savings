@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>₹10 savings challenge</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline';font-src 'self';img-src 'self' data:;manifest-src 'self';worker-src 'self';connect-src 'self';base-uri 'none';form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Savings">
+<meta name="theme-color" content="#dbe6fa" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#10203f" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(poppins-400.woff) format('woff')}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(poppins-500.woff) format('woff')}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(poppins-600.woff) format('woff')}
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0a101c);--wash:light-dark(#cfdffb,#16294f);--card:light-dark(#fff,#151e30);--ink:light-dark(#10182b,#eef3fd);--soft:light-dark(#5b667c,#a2afc8);--mist:light-dark(#edf1f8,#1f2a40);--blue:light-dark(#2b63cc,#8db4ff);--fill:linear-gradient(165deg,#386fd2,#1f4fae);--sh:light-dark(#2a4a8a1f,#0006);--mono:Poppins,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(130% 460px at 85% 0,var(--wash),transparent) no-repeat var(--bg);color:var(--ink);font:16px/1.45 Poppins,system-ui,sans-serif;overflow-x:clip}
+main{max-width:480px;margin:auto;padding:22px 16px calc(112px + env(safe-area-inset-bottom))}
+h1,h2,p,ul{margin:0}h1{font-size:clamp(24px,7.6vw,30px);font-weight:600;line-height:1.1;letter-spacing:-.02em;margin-bottom:18px}h2{font-size:20px;font-weight:600;letter-spacing:-.01em}
+button,input{font:inherit;color:inherit;min-height:44px}button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.card{background:var(--card);border-radius:28px;padding:20px;box-shadow:0 10px 28px -10px var(--sh);margin-bottom:14px}
+.hint{color:var(--soft);font-size:14px}
+.view{display:none}[hidden]{display:none!important}.view.show{display:block}
+@media(min-width:900px){main{max-width:1060px;display:grid;grid-template-columns:400px minmax(0,1fr);column-gap:24px;align-items:start;padding-top:44px;padding-bottom:60px}h1,#msg{grid-column:1/3}.view{display:block}#v0{grid-row:3/5;position:sticky;top:24px}nav{display:none!important}h1{font-size:40px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>₹10 savings challenge</h1>
+<p id="msg" class="hint" role="status"></p>
+<style>
+#msg:not(:empty){margin-bottom:14px}
+.hero{background:var(--fill);color:#fff;padding:18px 20px 16px;box-shadow:0 14px 28px -14px #1f4faea0}
+.hr{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px}.hr>div:first-child{min-width:76px}
+#streak{display:inline-block;font:600 52px/1 var(--mono);letter-spacing:-.04em}.hr small{display:block;font-size:14px;font-weight:500;white-space:nowrap}
+#nudge{margin-top:10px;font-size:14px}
+#date{text-align:right;font-size:16px;line-height:1.3}#date b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.seg{display:inline-flex;background:var(--mist);border-radius:24px;padding:3px}.seg button{border-radius:22px;padding:0 13px;font-size:14px;color:var(--soft)}.seg [aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:500;box-shadow:0 2px 8px var(--sh)}
+#pick{overflow:hidden}
+#num{display:block;text-align:center;font:600 54px/1 var(--mono);letter-spacing:-.04em;color:var(--blue);margin:16px 0 10px;font-variant-numeric:tabular-nums;transition:opacity .15s}#num.done{opacity:.35}
+#gear{position:relative;height:132px;margin:0 -20px 14px;overflow:hidden;-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}
+#wheel{position:absolute;left:50%;top:12px;width:720px;height:720px;margin-left:-360px;will-change:transform;pointer-events:none}
+#wheel .rim{fill:var(--mist);stroke:light-dark(#d5deed,#2b3957);stroke-width:9;stroke-dasharray:6.144}#wheel .face{fill:none;stroke:light-dark(#fff,#2b3957);stroke-width:2}
+#wheel path{stroke:light-dark(#74829d,#7d8cab);stroke-width:2;stroke-linecap:round}#wheel .m{stroke:var(--ink);stroke-width:2.5}#wheel .d{stroke:#4b88ee;stroke-width:4}
+#wheel text{font:500 13px var(--mono);fill:var(--soft);text-anchor:middle}
+#dial{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 calc(50% - 6px);cursor:grab;touch-action:pan-x pan-y;outline-offset:-4px}#dial::-webkit-scrollbar{display:none}#dial.drag{scroll-snap-type:none;cursor:grabbing}
+#dial i{flex:0 0 12px;height:100%}#dial .o{scroll-snap-align:center}
+.pin{position:absolute;left:50%;top:0;width:4px;height:50px;margin-left:-2px;border-radius:2px;background:var(--blue);pointer-events:none}.pin::before{content:"";position:absolute;left:-6px;top:0;border:8px solid transparent;border-top:11px solid var(--blue);border-bottom:0}
+.act{display:grid;grid-template-columns:52px 1fr 52px;gap:8px}.act button{height:54px;border-radius:27px;background:var(--mist);display:grid;place-items:center}.act svg{width:20px}
+#dep{background:var(--fill);color:#fff;font-weight:600;transition:transform .15s}.act button:active{transform:scale(.95)}
+.stats{display:grid;grid-template-columns:auto auto auto;gap:10px}.stats .card{padding:14px 12px;white-space:nowrap;margin:0;border-radius:22px;font-size:13px;color:var(--soft)}.stats b{display:block;font:600 18px var(--mono);letter-spacing:-.02em;color:var(--ink)}
+</style>
+<div class="view show" id="v0">
+<div class="card hero"><div class="hr"><div><b id="streak">–</b><small>day streak</small></div><div id="date"><b id="wd"></b><span id="dm"></span></div></div>
+<p id="nudge"></p></div>
+<div class="card" id="pick"><div class="row"><h2>Tick a box</h2><div class="seg" role="group" aria-label="Deposit date"><button id="d0" aria-pressed="true">Today</button><button id="d1" aria-pressed="false">Yesterday</button></div></div>
+<b id="num">₹10</b><div id="gear"><svg id="wheel" viewBox="-360 -360 720 720" aria-hidden="true"></svg><div id="dial" tabindex="0" role="slider" aria-label="Amount" aria-valuemin="10" aria-valuemax="1800"></div><span class="pin"></span></div>
+<div class="act"><button id="prev" aria-label="Smaller amount"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4-6 6 6 6"/></svg></button><button id="dep" disabled>Deposited</button><button id="next" aria-label="Larger amount"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 6 6-6 6"/></svg></button></div></div>
+<div class="stats" id="stats"><div class="card"><b id="saved">–</b>saved</div><div class="card"><b id="best">–</b>best streak</div><div class="card"><b id="days">–</b>days left</div></div>
+<button id="due" hidden><span id="duet"></span><b>Back up</b></button>
+</div>
+<style>
+#chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -16px 14px;padding:2px 16px 8px}#chips::-webkit-scrollbar{display:none}
+#chips button{flex:none;background:var(--card);border-radius:24px;padding:8px 18px;text-align:left;font-weight:500;line-height:1.25;box-shadow:0 4px 12px -4px var(--sh)}#chips small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+#chips [aria-pressed=true]{background:var(--fill);color:#fff}#chips [aria-pressed=true] small{color:#fff}
+.g{display:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.g.show{display:grid}
+@media(min-width:900px){.g{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}}
+#grid{padding:14px}
+.g button{position:relative;aspect-ratio:1;max-height:88px;width:100%;padding:0;border-radius:19px;background:var(--mist);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1;user-select:none;-webkit-user-select:none;transition:transform .16s}
+.g b{font:600 clamp(12.5px,4vw,18px) var(--mono);letter-spacing:-.03em}.g svg{display:none;width:18px;height:16px}
+.g button:not(:disabled):active{transform:scale(.88)}
+.g .on{background:var(--fill);color:#fff;box-shadow:0 7px 14px -6px #1f4faec0}.g .on svg{display:block}
+em{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#5b92f0;pointer-events:none;z-index:2}
+</style>
+<div class="view" id="v1"><h2>All 180 boxes</h2><p class="hint">Tap a box once the money is deposited. Tap again to untick.</p><div id="chips"></div><div class="card" id="grid"></div></div>
+<style>
+#v2 .hint{margin-top:8px}ul{list-style:none;margin-top:8px;padding:0}li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--mist)}li:last-child{border:0}li b{font:500 16px var(--mono);letter-spacing:-.04em}li span{color:var(--soft);font-size:15px}
+.goal{position:relative;margin:0 -16px 26px;padding:4px 16px 0}
+.half{position:relative;display:flex;justify-content:flex-end;margin-left:-16px;min-height:min(92vw,400px)}
+.half svg{position:absolute;left:0;top:0;width:min(46vw,200px);filter:drop-shadow(0 10px 18px var(--sh))}.half path{fill:none;stroke-width:62}.half .tr{stroke:light-dark(#fff,#1f2a40)}#garc{stroke:#386fd2;stroke-linecap:round;stroke-dasharray:0 300;transition:stroke-dasharray .7s cubic-bezier(.3,.8,.3,1)}
+.pc{position:absolute;left:16px;top:min(46vw,200px);transform:translateY(-50%);color:var(--soft);font-size:14px}.pc b{display:block;color:var(--ink);font:600 clamp(24px,7.6vw,34px)/1.15 var(--mono);letter-spacing:-.03em}
+.fig{text-align:right;padding-top:min(5vw,22px);color:var(--soft);font-size:14px;white-space:nowrap}.fig b{display:block;font:500 20px/1.3 var(--mono);letter-spacing:-.02em;color:var(--ink)}.fig .big{font-size:clamp(26px,8.2vw,36px);font-weight:600;color:var(--blue);line-height:1.15}.fig div{margin-top:min(6vw,26px)}
+.pk{position:relative}.pk::before,.pk::after{content:"";position:absolute;top:8px;height:44px;width:2px;border-radius:1px;background:var(--blue);left:33.3%}.pk::after{left:66.6%}
+#miles{display:flex;margin:18px 0 0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 33.33%}#miles::-webkit-scrollbar{display:none}
+#miles button{flex:0 0 100%;scroll-snap-align:center;height:60px;padding:0;font:600 clamp(20px,6.2vw,26px) var(--mono);letter-spacing:-.04em;color:var(--soft);transform:scale(.68);opacity:.7;transition:transform .2s,color .2s,opacity .2s}#miles .cur{transform:none;opacity:1;color:var(--ink)}
+#mnote{text-align:center;color:var(--soft);font-size:15px;margin-bottom:16px}
+#add{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border-radius:28px;background:var(--fill);color:#fff;font-weight:600;transition:transform .15s}#add:active{transform:scale(.97)}#add svg{width:24px}
+@media(min-width:480px){.goal{margin:0 0 14px;padding:24px 20px 20px;background:var(--card);border-radius:28px;box-shadow:0 10px 28px -10px var(--sh);overflow:hidden}.half{margin-left:-20px}.half .tr{stroke:var(--mist)}.half svg{filter:none}.pc{left:20px}}
+@media(min-width:900px){#add{display:none}}
+label{font-size:20px;font-weight:600}input{display:block;width:100%;margin-top:12px;font-size:16px;font-weight:400;border:0;border-radius:18px;background:var(--mist);padding:0 16px}
+nav{position:fixed;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));margin:auto;width:max-content;display:flex;gap:4px;background:var(--card);border-radius:34px;padding:6px;box-shadow:0 12px 32px -6px light-dark(#1b356b55,#000)}
+nav button{display:flex;align-items:center;gap:8px;height:52px;min-width:52px;justify-content:center;border-radius:28px;padding:0 15px;color:var(--soft);font-weight:500;font-size:15px}nav svg{width:22px}nav span{display:none}nav [aria-current=page]{background:var(--fill);color:#fff}nav [aria-current=page] span{display:inline}
+.bk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.btn{height:48px;border-radius:24px;background:var(--mist);font-weight:500;font-size:15px}.btn.p{background:var(--fill);color:#fff;font-weight:600}.wide{grid-column:1/3}
+textarea{display:block;width:100%;height:88px;margin:12px 0 0;border:0;border-radius:18px;background:var(--mist);color:inherit;font:16px/1.4 var(--mono);padding:12px 16px;resize:none}
+#rs{border-top:1px solid var(--mist);margin-top:18px;padding-top:16px}#rmsg{margin-top:12px}
+#due{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding:0 18px;height:50px;border-radius:25px;background:var(--card);box-shadow:0 10px 28px -10px var(--sh);font-size:14px;text-align:left}#due b{color:var(--blue);font-weight:600}
+#gate{position:fixed;inset:0;z-index:9;overflow:auto;background:linear-gradient(165deg,#386fd2,#1f4fae);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:32px max(24px,calc((100vw - 420px)/2)) calc(24px + env(safe-area-inset-bottom))}
+#gate img{width:84px;border-radius:20px;margin-bottom:20px;box-shadow:0 14px 30px -10px #0008}#gate ol{margin:18px 0;padding-left:1.3em}#gate li{display:list-item;border:0;padding:5px 0 5px 4px;font-size:17px}#gate h2{font-size:28px;line-height:1.15}#gate p{line-height:1.5}#gate button{margin-top:22px;height:52px;border-radius:26px;background:#ffffff26;font-weight:500}
+#toast{position:fixed;left:16px;right:16px;z-index:5;bottom:calc(76px + max(16px,env(safe-area-inset-bottom)));max-width:400px;margin:auto;background:var(--ink);color:var(--bg);border-radius:26px;padding:4px 10px 4px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}#toast[hidden]{display:none}#toast button{font-weight:600;text-decoration:underline;padding:0 10px}
+@media(max-width:350px){.act{grid-template-columns:46px 1fr 46px;gap:6px}#dep{font-size:14px;padding:0}.row h2{font-size:18px;white-space:nowrap}.row{gap:4px}.seg button{padding:0 9px;font-size:13px}.stats{gap:8px}.stats .card{padding:12px 8px}.stats b{font-size:17px}#grid{padding:10px}.g{gap:7px}}
+@media(max-height:720px) and (max-width:899px){main{padding-top:14px}h1{font-size:24px;margin-bottom:12px}.card{margin-bottom:12px}.hero{padding-block:12px}#streak{font-size:44px}#nudge{margin-top:6px}#pick{padding-block:14px}#num{font-size:46px;margin:10px 0 8px}#gear{height:104px;margin-bottom:8px}.act button{height:48px}}
+</style>
+<div class="view" id="v2">
+<div class="goal"><h2>Milestones</h2>
+<div class="half"><svg viewBox="0 0 200 400" aria-hidden="true"><path class="tr" d="M0 34A166 166 0 0 1 0 366"/><path id="garc" pathLength="100" d="M0 34A166 166 0 0 1 0 366"/></svg><div class="pc"><b id="gp">–</b>completed</div>
+<div class="fig">Saved<b class="big" id="gs">–</b><b id="gg"></b><div><b id="gl">–</b>to go</div><div><b id="gr">–</b>milestones reached</div></div></div>
+<div class="pk"><div id="miles" role="group" aria-label="Choose a milestone"></div></div><p id="mnote" aria-live="polite"></p>
+<button id="add"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 7v10M7 12h10" stroke="#2b5fc0" stroke-width="2.600" stroke-linecap="round"/></svg>Add a deposit</button></div>
+<div class="card"><h2>Recent deposits</h2><ul id="log"></ul></div>
+<div class="card"><label for="start">Challenge start date<input type="date" id="start" disabled></label><p id="end" class="hint"></p></div>
+<div class="card" id="bcard"><h2>Backup</h2><p class="hint" id="blast"></p>
+<div class="bk"><button class="btn p wide" id="bsave">Back up to Files</button><button class="btn" id="bcopy">Copy as text</button><button class="btn" id="bopen" aria-expanded="false">Restore</button></div>
+<div id="rs" hidden><button class="btn wide" id="rpick" style="width:100%">Choose a backup file</button><input type="file" id="rfile" accept=".json,application/json,text/plain" hidden aria-label="Backup file">
+<textarea id="rtext" placeholder="Or paste backup text here" aria-label="Backup text" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+<p id="rmsg" role="status"></p><div class="bk" id="rgo" hidden><button class="btn p" id="ryes">Replace</button><button class="btn" id="rno">Cancel</button></div></div></div>
+</div></main>
+<nav aria-label="Views"><button id="n0" aria-label="Today" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3c1 4 6 5.500 6 11a6 6 0 0 1-12 0c0-2.500 1.200-4 2.500-5 .3 1.800 1 2.500 2 3C11 9 10.500 6 12 3Z"/></svg><span>Today</span></button><button id="n1" aria-label="Boxes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="2"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="2"/></svg><span>Boxes</span></button><button id="n2" aria-label="Progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"><path d="M5 20v-6M12 20V9M19 20V4"/></svg><span>Progress</span></button></nav>
+<div id="gate" hidden><img src="icon-192.png" alt=""><h2>Add this to your Home Screen</h2><ol><li>Tap the Share button in Safari</li><li>Choose Add to Home Screen</li><li>Open Savings from its new icon</li></ol><p>Safari and the icon keep separate data, so start ticking only in the icon.</p><button id="gskip">Use it in Safari anyway</button></div>
+<div id="toast" role="status" hidden><span id="tt"></span><button id="undo">Undo</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),N=180,MILES=[4650,18300,40950,72600,113250,162900];
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const MON='JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ');
+const nice=s=>{const d=day(s);return String(d.getDate()).padStart(2,'0')+' '+MON[d.getMonth()]+' ’'+String(d.getFullYear()).slice(-2)};
+const okDate=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s);
+const ago=k=>{const d=new Date();d.setDate(d.getDate()-k);return iso(d)};
+const TICK='<svg viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.500 8 14.500 17 4"/></svg>';
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),B=[0,1,2,3,4,5];
+const KEY='savings-challenge-v1';
+let ticks=new Map(),start='2027-01-01',backedUp=null,dirty=false,ready=true,planReady=true,back=0,timer;
+let open=[],cur=1,sig=null,seen=0;
+$('chips').innerHTML=B.map(k=>`<button id="c${k}" aria-pressed="${!k}">${rs(k*300+10)} to ${rs(k*300+300)}<small id="k${k}"></small></button>`).join('');
+$('grid').innerHTML=B.map(k=>`<div class="g${k?'':' show'}" id="g${k}">${Array.from({length:30},(_,j)=>{const n=k*30+j+1;return `<button id="b${n}" data-n="${n}" aria-label="${rs(n*10)}" disabled>${TICK}<b>${rs(n*10)}</b></button>`}).join('')}</div>`).join('');
+
+function streaks(){
+  const has=new Set(ticks.values());let now=0,best=0,run=0,prev=null;
+  for(let k=has.has(ago(0))?0:1;has.has(ago(k));k++)now++;
+  for(const a of[...has].sort()){run=prev&&Math.round((day(a)-day(prev))/864e5)===1?run+1:1;best=Math.max(best,run);prev=a}
+  return{has,now,best};
+}
+// gear: 180 notches, 2 degrees each, turned by a sideways scroller that snaps only to open boxes
+const STEP=12;
+$('wheel').innerHTML='<circle class="rim" r="352"/><circle class="face" r="284"/>'+Array.from({length:N},(_,i)=>{const n=i+1,m=n%10===0,h=n%5===0;return `<g transform="rotate(${i*2})"><path id="w${n}" class="${h?'m':''}" d="M0-340v${m?26:h?20:12}"/>${h?`<text y="-298">${rs(n*10)}</text>`:''}</g>`}).join('');
+$('dial').innerHTML='<i></i>'.repeat(N);
+function turn(){$('wheel').style.transform=`rotate(${-$('dial').scrollLeft/STEP*2}deg)`}
+function mark(){const on=!ticks.has(cur);$('num').textContent=rs(cur*10);$('num').classList.toggle('done',!on);$('dep').textContent=on?'Deposited '+rs(cur*10):'Already ticked';$('dep').disabled=!ready||!on;$('dial').setAttribute('aria-valuenow',cur*10);$('dial').setAttribute('aria-valuetext',rs(cur*10))}
+function go(n,smooth){const d=$('dial');if(!smooth||calm.matches||!d.clientWidth){cur=n;mark()}if(d.clientWidth){d.scrollTo({left:(n-1)*STEP,behavior:smooth&&!calm.matches?'smooth':'instant'});turn()}}
+function dial(){
+  const o=[];for(let n=1;n<=N;n++)if(!ticks.has(n))o.push(n);
+  $('pick').hidden=!o.length;if(sig===o.join()){mark();return}
+  const first=sig===null||!ready;sig=o.join();open=o;if(!o.length)return;
+  const kids=$('dial').children;for(let n=1;n<=N;n++){const on=ticks.has(n);kids[n-1].className=on?'':'o';$('w'+n).classList.toggle('d',on)}
+  if(ticks.has(cur))go(o.find(n=>n>cur)||o[0],!first);else mark();
+}
+$('dial').onscroll=()=>{const d=$('dial');if(!d.clientWidth||d.clientWidth!==seen)return;turn();
+  const n=Math.max(1,Math.min(N,Math.round(d.scrollLeft/STEP)+1));if(n!==cur){cur=n;mark();try{navigator.vibrate?.(4)}catch(e){}}};
+const step=k=>{let n=cur;do n=(n-1+k+N)%N+1;while(ticks.has(n)&&n!==cur);go(n,true)};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('dial').onkeydown=e=>{const k={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(k){e.preventDefault();step(k)}};
+// a mouse drags the gear; touch uses the native scroll and its momentum
+let grab=null;
+$('dial').onpointerdown=e=>{if(e.pointerType==='mouse'){grab=[e.clientX,$('dial').scrollLeft];$('dial').setPointerCapture(e.pointerId);$('dial').classList.add('drag')}};
+$('dial').onpointermove=e=>{if(grab)$('dial').scrollLeft=grab[1]-(e.clientX-grab[0])};
+$('dial').onpointerup=$('dial').onpointercancel=()=>{if(!grab)return;grab=null;$('dial').classList.remove('drag');if(open.length)go(open.reduce((a,n)=>Math.abs(n-cur)<Math.abs(a-cur)?n:a),true)};
+const ro=new ResizeObserver(()=>{seen=$('dial').clientWidth;if(seen&&open.length)go(cur)});ro.observe($('dial'));
+
+// milestones: the picker chooses which one the half ring measures
+let total=0,mi=0,auto=true,wide=0;
+$('miles').innerHTML=MILES.map((m,j)=>`<button data-j="${j}">${rs(m)}</button>`).join('');
+function goal(){
+  const m=MILES[mi],f=Math.min(100,total/m*100),hit=total>=m;
+  $('gp').textContent=(f&&f<1?'<1':Math.floor(f))+'%';$('gs').textContent=rs(total);$('gg').textContent='Goal '+rs(m);$('gl').textContent=rs(Math.max(0,m-total));
+  $('gr').textContent=MILES.filter(v=>total>=v).length+' of '+MILES.length;
+  $('garc').style.strokeDasharray=f+' 300';$('garc').style.opacity=total?1:0;
+  $('mnote').textContent=(mi===MILES.length-1?'Final goal':'Milestone '+(mi+1)+' of '+MILES.length)+(hit?', reached':'');
+  [...$('miles').children].forEach((e,j)=>{e.classList.toggle('cur',j===mi);e.setAttribute('aria-pressed',j===mi)});
+}
+function aim(j,smooth){const d=$('miles');if(!smooth||calm.matches){mi=j;goal()}if(d.clientWidth)d.scrollTo({left:j*d.firstElementChild.offsetWidth,behavior:smooth&&!calm.matches?'smooth':'instant'})}
+$('miles').onscroll=()=>{const d=$('miles'),w=d.firstElementChild.offsetWidth;if(!w||d.clientWidth!==wide)return;const j=Math.max(0,Math.min(MILES.length-1,Math.round(d.scrollLeft/w)));if(j!==mi){mi=j;goal()}};
+$('miles').onpointerdown=()=>{auto=false};
+$('miles').onclick=e=>{const b=e.target.closest('button');if(b){auto=false;aim(+b.dataset.j,true)}};
+const mo=new ResizeObserver(()=>{wide=$('miles').clientWidth;if(wide)aim(mi)});mo.observe($('miles'));
+
+function burst(b){
+  if(calm.matches||!b.animate)return;
+  if(b.dataset.n)b.animate([{transform:'scale(.86)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:340,easing:'ease-out'});
+  b.style.position='relative';
+  for(let i=0;i<12;i++){const e=document.createElement('em'),a=i*Math.PI/6,r=46+i%2*18;b.append(e);
+    e.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(.2)`,opacity:0}],{duration:560,easing:'ease-out'}).onfinish=()=>e.remove()}
+  $('streak').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:380});
+  try{navigator.vibrate?.(12)}catch(e){}
+}
+function draw(){
+  let sum=0;for(const n of ticks.keys())sum+=n*10;
+  const today=ago(0),now=new Date();
+  $('wd').textContent=now.toLocaleDateString('en-IN',{weekday:'long'});$('dm').textContent=nice(today);
+  for(let n=1;n<=N;n++){const b=$('b'+n),on=ticks.has(n);b.classList.toggle('on',on);b.disabled=!ready;b.setAttribute('aria-pressed',on)}
+  $('start').disabled=!planReady;dial();
+  backupState();
+  const k=streaks();
+  $('streak').textContent=k.now;$('best').textContent=k.best;$('saved').textContent=rs(sum);
+  $('nudge').textContent=ticks.size===N?'All 180 boxes done. You saved ₹1,62,900.':k.has.has(today)?'Today is done. See you tomorrow.':k.now?'Tick a box today to keep it going.':'Tick a box today to start your streak.';
+  for(const j of B){let c=0;for(let n=j*30+1;n<=j*30+30;n++)c+=ticks.has(n);$('k'+j).textContent=c===30?'All done':c+' of 30'}
+  let d=N;if(start){d=N-Math.max(0,Math.round((day(today)-day(start))/864e5));const e=day(start);e.setDate(e.getDate()+N-1);$('end').textContent='Day 180 is '+nice(iso(e))+'.'}
+  else $('end').textContent='Sets itself when you tick your first box.';
+  if(document.activeElement!==$('start'))$('start').value=start||'';
+  $('days').textContent=Math.max(0,d);
+  total=sum;if(auto)aim(Math.max(0,MILES.findIndex(m=>m>sum)<0?MILES.length-1:MILES.findIndex(m=>m>sum)));else goal();
+  const by={};for(const[n,a]of ticks)(by[a]??=[]).push(n);
+  const ds=Object.keys(by).sort().reverse().slice(0,8);
+  $('log').innerHTML=ds.length?ds.map(a=>`<li><span>${nice(a)}, ${by[a].length} ${by[a].length>1?'boxes':'box'}</span><b>${rs(by[a].reduce((x,n)=>x+n*10,0))}</b></li>`).join(''):'<li><span>No deposits yet. Your first tick will show here.</span></li>';
+}
+function say(t,undo){$('tt').textContent=t;$('undo').hidden=!undo;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,7000)}
+const pack=()=>({app:'savings-challenge',version:1,savedAt:new Date().toISOString(),start,ticks:Object.fromEntries(ticks)});
+function store(){try{localStorage.setItem(KEY,JSON.stringify({...pack(),backedUp,dirty}));return true}catch(e){say('Not saved. Your phone may be out of space.');return false}}
+// reads a stored copy or a backup: null when it is not one
+function parse(t){
+  let d;try{d=JSON.parse(t)}catch(e){return null}
+  if(!d||d.app!=='savings-challenge'||!d.ticks||typeof d.ticks!=='object'||Array.isArray(d.ticks))return null;
+  const m=new Map();for(const[k,v]of Object.entries(d.ticks)){const n=Number(k);if(!Number.isInteger(n)||n<1||n>N||!okDate(v))return null;m.set(n,v)}
+  return{ticks:m,start:okDate(d.start)?d.start:null,savedAt:d.savedAt,backedUp:typeof d.backedUp==='string'?d.backedUp:null,dirty:!!d.dirty};
+}
+function open_(){let t=null;try{t=localStorage.getItem(KEY)}catch(e){$('msg').textContent='This browser is blocking storage, so ticks cannot be saved.'}
+  if(!t)return;const d=parse(t);if(d){ticks=d.ticks;start=d.start;backedUp=d.backedUp;dirty=d.dirty}
+  else{try{localStorage.setItem(KEY+'-damaged',t)}catch(e){}$('msg').textContent='Saved data could not be read. Restore your last backup from Progress.'}}
+// changes: [box number, date to tick | null to untick]
+function apply(ch){
+  const prev=ch.map(([n])=>[n,ticks.get(n)||null]),was=dirty,first=start;
+  for(const[n,a]of ch)a?ticks.set(n,a):ticks.delete(n);
+  if(!start&&ch.some(c=>c[1]))start=ch.find(c=>c[1])[1];
+  dirty=true;
+  if(!store()){for(const[n,a]of prev)a?ticks.set(n,a):ticks.delete(n);dirty=was;start=first;draw();return null}
+  draw();return prev;
+}
+function saveStart(v){const old=start;start=v;dirty=true;if(!store())start=old}
+function change(ch){
+  const total=ch.reduce((s,c)=>s+c[0]*10,0),prev=apply(ch);if(!prev)return false;
+  say(rs(total)+(!ch[0][1]?' unticked':ch[0][1]===ago(0)?' ticked':' ticked for '+(ch[0][1]===ago(1)?'yesterday':nice(ch[0][1]))),true);
+  $('undo').onclick=()=>{$('toast').hidden=true;apply(prev)};return true;
+}
+// backups
+const plural=(n,w)=>n+' '+w+(n===1?'':w==='box'?'es':'s');
+function backupState(){
+  const t=backedUp?iso(new Date(backedUp)):null,age=t?Math.round((day(ago(0))-day(t))/864e5):null;
+  $('blast').textContent=!t?'Your data is only on this phone. Save a copy to iCloud Drive.':'Last backup '+(age<1?'today':age===1?'yesterday':nice(t))+(dirty?'. Changes since then are not backed up.':'. Everything is backed up.');
+  const due=dirty&&ticks.size>0&&(age===null||age>=7);$('due').hidden=!due;$('duet').textContent=t?'Last backup '+plural(age,'day')+' ago':'No backup yet';
+}
+function marked(){backedUp=new Date().toISOString();dirty=false;store();draw()}
+async function backup(){
+  const name='savings-backup-'+ago(0)+'.json',f=new File([JSON.stringify(pack(),null,1)],name,{type:'application/json'});
+  if(navigator.canShare?.({files:[f]})&&navigator.maxTouchPoints>0){
+    try{await navigator.share({files:[f]});marked();say('Backup made')}catch(e){if(e.name!=='AbortError')say('Backup did not open. Try Copy as text.')}
+    return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);marked();say('Backup saved to your downloads');
+}
+$('bsave').onclick=$('due').onclick=backup;
+$('bcopy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(pack()));marked();say('Copied. Paste it into Notes to keep it.')}catch(e){say('Copying was blocked. Use Back up to Files.')}};
+let found=null;
+function look(t){found=parse(t);$('rgo').hidden=!found;
+  if(!found){$('rmsg').textContent=t.trim()?'This is not a savings backup, or part of it is missing.':'';return}
+  const sum=[...found.ticks.keys()].reduce((a,n)=>a+n*10,0),d=new Date(found.savedAt);
+  $('rmsg').textContent='Backup'+(isNaN(d)?'':' from '+nice(iso(d)))+': '+plural(found.ticks.size,'box')+', '+rs(sum)+'. It replaces the '+plural(ticks.size,'box')+' on this phone.'}
+function shut(){found=null;$('rs').hidden=true;$('rgo').hidden=true;$('rmsg').textContent='';$('rtext').value='';$('rfile').value='';$('bopen').setAttribute('aria-expanded',false)}
+$('bopen').onclick=()=>{if(!$('rs').hidden)return shut();$('rs').hidden=false;$('bopen').setAttribute('aria-expanded',true);$('rs').scrollIntoView({block:'center',behavior:calm.matches?'instant':'smooth'})};
+$('rpick').onclick=()=>$('rfile').click();
+$('rfile').onchange=async e=>{const f=e.target.files[0];if(f)look(await f.text())};
+$('rtext').oninput=e=>look(e.target.value);$('rno').onclick=shut;
+$('ryes').onclick=()=>{if(!found)return;const old={ticks,start,backedUp,dirty};ticks=found.ticks;start=found.start;dirty=false;backedUp=isNaN(new Date(found.savedAt))?null:found.savedAt;
+  const put=o=>{({ticks,start,backedUp,dirty}=o)};if(!store()){put(old);return}shut();auto=true;draw();say('Backup restored',true);
+  $('undo').onclick=()=>{$('toast').hidden=true;put(old);store();draw()}};
+
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b||!ready)return;const n=+b.dataset.n,on=!ticks.has(n);change([[n,on?ago(back):null]]);if(on&&ticks.has(n))burst(b)};
+$('dep').onclick=()=>{if(!ready||!open.includes(cur))return;change([[cur,ago(back)]]);burst($('dep'))};
+for(const j of[0,1])$('d'+j).onclick=()=>{back=j;$('d0').setAttribute('aria-pressed',!j);$('d1').setAttribute('aria-pressed',!!j)};
+for(const k of B)$('c'+k).onclick=()=>{for(const j of B){$('c'+j).setAttribute('aria-pressed',j===k);$('g'+j).classList.toggle('show',j===k)}$('c'+k).scrollIntoView({inline:'center',block:'nearest',behavior:calm.matches?'instant':'smooth'})};
+for(const k of[0,1,2])$('n'+k).onclick=()=>{for(const j of[0,1,2]){$('v'+j).classList.toggle('show',j===k);j===k?$('n'+j).setAttribute('aria-current','page'):$('n'+j).removeAttribute('aria-current')}scrollTo(0,0)};
+$('add').onclick=()=>$('n0').click();
+$('start').onchange=e=>{if(okDate(e.target.value)&&e.target.value!==start){saveStart(e.target.value);draw()}};
+open_();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+draw();
+addEventListener('storage',e=>{if(e.key===KEY){open_();draw()}});
+navigator.storage?.persist?.().catch(()=>{});
+const ios=/iPhone|iPad/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+if(ios&&!navigator.standalone&&!matchMedia('(display-mode:standalone)').matches)$('gate').hidden=false;
+$('gskip').onclick=()=>{$('gate').hidden=true};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body></html>
